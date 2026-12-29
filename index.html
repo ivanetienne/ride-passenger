@@ -38,4 +38,7 @@ function openPanel(id){document.getElementById('home').classList.add('hide');doc
 function goHome(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));document.getElementById('home').classList.remove('hide');if(location.hash){history.replaceState({panel:null},'', location.pathname+location.search)}}
 window.addEventListener('popstate',()=>{document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));document.getElementById('home').classList.remove('hide')});
 function rate(n){document.querySelectorAll('.stars button').forEach((b,i)=>b.classList.toggle('active',i<n));document.getElementById('ratingMsg').textContent='¡Gracias por tu valoración! Cuando termine el trayecto, puedes valorar el servicio en la aplicación de Uber. · Thank you for your feedback! You can rate your trip in the Uber app once it is complete.'}
+let wakeLock=null;async function keepAwake(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen')}}catch(e){}}
+keepAwake();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
+document.addEventListener('pointerdown',()=>{keepAwake();if(!document.fullscreenElement&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{})}},{once:false});
 </script></body></html>
